@@ -16,11 +16,13 @@ builder.Services.AddCors(options =>
     {
         policy
             .WithOrigins(
+                "https://vercel.app",
                 "http://10.71.81.183:5174",
                 "http://localhost:5174",
                 "http://localhost:5173",
                 "http://localhost:3000"
             )
+            .SetIsOriginAllowedToAllowWildcardSubdomains()
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
@@ -126,6 +128,7 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
 
 ////////////////////////////////////////////////////////////////////////////////////
 
