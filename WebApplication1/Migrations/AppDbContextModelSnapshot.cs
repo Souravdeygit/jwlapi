@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261222120758_InitialCreate";
+    public override string LastMigrationId => "20261223063916_AddStonesTable";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -213,6 +213,42 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Products");
+            });
+
+        modelBuilder.Entity("WebApplication1.Model.Stone", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("Count")
+                    .HasColumnType("INTEGER");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("TEXT");
+
+                b.Property<decimal>("Price")
+                    .HasColumnType("decimal(18,2)");
+
+                b.Property<string>("StoneCategory")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("StoneName")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("StoneSize")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("StoneType")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.ToTable("Stones");
             });
 
         modelBuilder.Entity("WebApplication1.Model.JewelleryCostingItem", b =>

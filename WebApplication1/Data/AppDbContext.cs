@@ -16,6 +16,7 @@ namespace WebApplication1.Data
         public DbSet<Employee> Employees { get; set; }
         public DbSet<JewelleryCosting> JewelleryCostings { get; set; }
         public DbSet<JewelleryCostingItem> JewelleryCostingItems { get; set; }
+        public DbSet<Stone> Stones { get; set; }
 
     }
     }
