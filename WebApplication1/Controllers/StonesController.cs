@@ -171,5 +171,51 @@ namespace WebApplication1.Controllers
             Count = s.Count,
             Price = s.Price
         };
+
+        // POST: /api/stones/bulk
+        [HttpPost("bulk")]
+        public async Task<IActionResult> CreateBulk([FromBody] List<StoneUpsertRequest>? requests)
+        {
+            if (requests == null || requests.Count == 0)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Request body must contain at least one stone item."
+                });
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "One or more stone records are invalid.",
+                    errors = ModelState
+                });
+            }
+
+            var stones = requests.Select(r => new Stone
+            {
+                StoneType = r.StoneType.Trim(),
+                StoneName = r.StoneName.Trim(),
+                StoneSize = r.StoneSize.Trim(),
+                StoneCategory = r.StoneCategory.Trim(),
+                Count = r.Count!.Value,
+                Price = r.Price!.Value,
+                CreatedAt = DateTime.UtcNow
+            }).ToList();
+
+            _context.Stones.AddRange(stones);
+            await _context.SaveChangesAsync();
+
+            return Ok(new
+            {
+                success = true,
+                message = $"{stones.Count} stone(s) added successfully.",
+                count = stones.Count
+            });
+        }
+
     }
 }
