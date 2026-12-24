@@ -9,21 +9,13 @@ using WebApplication1.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ✅ 1. ADD CORS SERVICE HERE
+// ✅ 1. ADD CORS SERVICE HERE (Allows Web, Vercel, and Mobile App WebViews)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp", policy =>
     {
         policy
-            .WithOrigins(
-                "https://vercel.app",
-                "https://*.vercel.app",
-                "http://10.71.81.183:5174",
-                "http://localhost:5174",
-                "http://localhost:5173",
-                "http://localhost:3000"
-            )
-            .SetIsOriginAllowedToAllowWildcardSubdomains()
+            .AllowAnyOrigin()
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
